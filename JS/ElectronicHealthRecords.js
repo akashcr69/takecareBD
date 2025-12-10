@@ -1,7 +1,7 @@
 const appointments = [
-    {id:1, Name:"John Doe", Phone:"01712345678", Service:"General Consultation", Doctor:"Dr. Prasanta K Chanda", Date:"2025-12-12", Time:"09:00", Status:"pending"},
-    {id:2, Name:"Jane Smith", Phone:"01898765432", Service:"Regular Checkup", Doctor:"Dr. Sudhakar Chandran Bose", Date:"2025-12-13", Time:"11:00", Status:"confirmed"},
-    {id:3, Name:"Ali Khan", Phone:"01911223344", Service:"Lab Test", Doctor:"Dr. Nargis Fatema", Date:"2025-12-14", Time:"14:00", Status:"cancelled"},
+    {id:1, Name:"Akash", Phone:"01712345678", Service:"General Consultation", Doctor:"Dr. Prasanta K Chanda", Date:"2025-12-12", Time:"09:00", Status:"pending"},
+    {id:2, Name:"Riam", Phone:"01898765432", Service:"Regular Checkup", Doctor:"Dr. Sudhakar Chandran Bose", Date:"2025-12-13", Time:"11:00", Status:"confirmed"},
+    {id:3, Name:"Riya", Phone:"01911223344", Service:"Lab Test", Doctor:"Dr. Nargis Fatema", Date:"2025-12-14", Time:"14:00", Status:"cancelled"},
 ];
 
 let currentSearchType = 'name';
