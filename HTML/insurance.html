@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Insurance Policy | care BD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="icon" href="pics/mainlogo.jpg" type="image/icon type">
+    <link rel="stylesheet" href="/CSS/insurance.css">
+       
+</head>
+
+<body>
+    <div class="insurance-container">
+        <div class="insurance-header">
+            <h1>Health Insurance Policy Application</h1>
+            <p>Complete this form to apply for comprehensive health coverage with WellnessHealthcare BD</p>
+        </div>
+
+        <form id="insuranceForm" class="insurance-form">
+            <!-- Personal Information Section -->
+            <h3 class="section-title">Personal Information</h3>
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <div class="input-wrapper">
+                    <input type="text" id="fullName" name="fullName" required placeholder="akash chandra ray">
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <div class="input-wrapper">
+                    <input type="email" id="email" name="email" required placeholder="akash@example.com">
+                    <i class="fas fa-envelope input-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <div class="input-wrapper">
+                    <input type="tel" id="phone" name="phone" required placeholder="+880 1XXX-XXXXXX">
+                    <i class="fas fa-phone input-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="nid">National ID Number</label>
+                <div class="input-wrapper">
+                    <input type="text" id="nid" name="nid" required placeholder="Enter your NID">
+                    <i class="fas fa-id-card input-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <div class="input-wrapper">
+                    <input type="date" id="dob" name="dob" required>
+                    <i class="fas fa-calendar-day input-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="maritalStatus">Marital Status</label>
+                <select id="maritalStatus" name="maritalStatus" required>
+                    <option value="">Select Status</option>
+                    <option value="single">Single</option>
+                    <option value="married">Married</option>
+                    <option value="divorced">Divorced</option>
+                    <option value="widowed">Widowed</option>
+                </select>
+            </div>
+
+            <!-- Address Information -->
+            <h3 class="section-title">Address Information</h3>
+
+            <div class="form-group full-width">
+                <label for="address">Street Address</label>
+                <input type="text" id="address" name="address" required placeholder="Daffodil smirt city, Dhaka">
+            </div>
+
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" required>
+            </div>
+
+            <div class="form-group">
+                <label for="state">State/Province</label>
+                <input type="text" id="state" name="state" required>
+            </div>
+
+            <div class="form-group">
+                <label for="zip">ZIP/Postal Code</label>
+                <input type="text" id="zip" name="zip" required>
+            </div>
+
+            <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country" name="country" required>
+                    <option value="">Select Country</option>
+                    <option value="BD" selected>Bangladesh</option>
+                    <option value="US">United States</option>
+                    <option value="UK">United Kingdom</option>
+                    <option value="CA">Canada</option>
+                    <option value="AU">Australia</option>
+                    <option value="IN">India</option>
+                </select>
+            </div>
+
+            <!-- Policy Information -->
+            <h3 class="section-title">Policy Selection</h3>
+
+            <div class="form-group full-width">
+                <label>Select Health Plan</label>
+                <div class="policy-type-selection">
+                    <div class="policy-card" onclick="selectPolicy(this, 'basic')">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Basic Health Plan</h4>
+                        <p>Inpatient care, emergency services</p>
+                        <div class="price">৳3,500/month</div>
+                        <input type="radio" name="policyType" value="basic" style="display: none;">
+                    </div>
+                    <div class="policy-card" onclick="selectPolicy(this, 'standard')">
+                        <i class="fas fa-shield-virus"></i>
+                        <h4>Standard Health Plan</h4>
+                        <p>Includes outpatient, diagnostics</p>
+                        <div class="price">৳6,000/month</div>
+                        <input type="radio" name="policyType" value="standard" style="display: none;">
+                    </div>
+                    <div class="policy-card" onclick="selectPolicy(this, 'premium')">
+                        <i class="fas fa-star"></i>
+                        <h4>Premium Health Plan</h4>
+                        <p>Full coverage with dental/vision</p>
+                        <div class="price">৳9,500/month</div>
+                        <input type="radio" name="policyType" value="premium" style="display: none;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="coverageStart">Coverage Start Date</label>
+                <div class="input-wrapper">
+                    <input type="date" id="coverageStart" name="coverageStart" required>
+                    <i class="fas fa-calendar-check input-icon"></i>
+                </div>
+            </div>
+
+            <!-- Family Members -->
+            <h3 class="section-title">Family Members to Include</h3>
+
+            <div id="familyMembersContainer" class="family-members">
+                <div class="family-member">
+                    <div class="form-group">
+                        <label>Relationship</label>
+                        <select name="familyRelation[]" required>
+                            <option value="">Select</option>
+                            <option value="spouse">Spouse</option>
+                            <option value="child">Child</option>
+                            <option value="parent">Parent</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="familyName[]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" name="familyDob[]" required>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="add-member-btn" onclick="addFamilyMember()">
+                <i class="fas fa-plus"></i> Add Family Member
+            </button>
+
+            <!-- Medical Information -->
+            <h3 class="section-title">Health Information</h3>
+
+            <div class="form-group">
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height" name="height" required min="100" max="250">
+            </div>
+
+            <div class="form-group">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" name="weight" required min="30" max="200">
+            </div>
+
+            <div class="form-group">
+                <label for="bloodType">Blood Type</label>
+                <select id="bloodType" name="bloodType" required>
+                    <option value="">Select</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="medicalHistory">Medical History</label>
+                <textarea id="medicalHistory" name="medicalHistory"
+                    placeholder="List any pre-existing conditions, surgeries, hospitalizations, or chronic illnesses..."></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="currentMedications">Current Medications</label>
+                <textarea id="currentMedications" name="currentMedications"
+                    placeholder="List all medications you're currently taking..."></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="allergies">Allergies</label>
+                <textarea id="allergies" name="allergies"
+                    placeholder="List any known allergies (drug, food, environmental)..."></textarea>
+            </div>
+
+            <!-- Lifestyle Information -->
+            <h3 class="section-title">Lifestyle Information</h3>
+
+            <div class="form-group">
+                <label for="smoker">Do you smoke?</label>
+                <select id="smoker" name="smoker" required>
+                    <option value="">Select</option>
+                    <option value="no">No</option>
+                    <option value="occasionally">Occasionally</option>
+                    <option value="regularly">Regularly</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="alcohol">Alcohol consumption?</label>
+                <select id="alcohol" name="alcohol" required>
+                    <option value="">Select</option>
+                    <option value="no">No</option>
+                    <option value="occasionally">Occasionally</option>
+                    <option value="regularly">Regularly</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="exercise">Exercise frequency?</label>
+                <select id="exercise" name="exercise" required>
+                    <option value="">Select</option>
+                    <option value="none">None</option>
+                    <option value="1-2">1-2 times/week</option>
+                    <option value="3-4">3-4 times/week</option>
+                    <option value="daily">Daily</option>
+                </select>
+            </div>
+
+            <!-- Emergency Contact -->
+            <h3 class="section-title">Emergency Contact</h3>
+
+            <div class="form-group">
+                <label for="emergencyName">Full Name</label>
+                <input type="text" id="emergencyName" name="emergencyName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="emergencyRelation">Relationship</label>
+                <select id="emergencyRelation" name="emergencyRelation" required>
+                    <option value="">Select</option>
+                    <option value="spouse">Spouse</option>
+                    <option value="parent">Parent</option>
+                    <option value="child">Child</option>
+                    <option value="sibling">Sibling</option>
+                    <option value="friend">Friend</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="emergencyPhone">Phone Number</label>
+                <input type="tel" id="emergencyPhone" name="emergencyPhone" required>
+            </div>
+
+            <!-- Payment Information -->
+            <h3 class="section-title">Payment Information</h3>
+
+            <div class="form-group">
+                <label for="paymentMethod">Payment Method</label>
+                <select id="paymentMethod" name="paymentMethod" required>
+                    <option value="">Select</option>
+                    <option value="credit">Credit Card</option>
+                    <option value="debit">Debit Card</option>
+                    <option value="bank">Bank Transfer</option>
+                    <option value="mobile">Mobile Banking</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="paymentFrequency">Payment Frequency</label>
+                <select id="paymentFrequency" name="paymentFrequency" required>
+                    <option value="">Select</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="quarterly">Quarterly</option>
+                    <option value="yearly">Yearly</option>
+                </select>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="form-group full-width" style="margin-top: 20px;">
+                <div class="input-wrapper">
+                    <input type="checkbox" id="terms" name="terms" required
+                        style="width: auto; display: inline-block; margin-right: 10px;">
+                    <label for="terms" style="display: inline; font-size: 0.9rem;">I certify that all information
+                        provided is accurate and agree to the <a href="#" style="color: var(--primary);">terms and
+                            conditions</a> and privacy policy</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit"><i class="fas fa-file-signature"></i> Submit Application</button>
+        </form>
+
+        <div id="confirmation" class="confirmation">
+            <div class="confirmation-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Application Submitted Successfully!</h2>
+            <p>Your health insurance application has been received. Our team will review your information and contact
+                you within 2 business days.</p>
+            <div class="policy-details" id="policyDetails">
+                <!-- Filled by JavaScript -->
+            </div>
+            <a href="index.html" class="btn-submit" style="margin-top: 30px; text-decoration: none;">
+                <i class="fas fa-home"></i> Return to Home
+            </a>
+        </div>
+    </div>
+
+  <script src="/JS/insurance.js"></script>
+</body>
+
+</html>

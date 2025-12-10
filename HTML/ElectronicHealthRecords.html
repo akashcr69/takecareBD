@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronic Health Records | Takecare BD</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<link rel="stylesheet" href="/CSS/ElectronicHealthRecords.css">
+
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Electronic Health Records</h1>
+        <p>Manage and view all patient appointments</p>
+    </div>
+
+    <div class="search-options">
+        <button class="search-option-btn active" id="nameSearchBtn">Search by Name</button>
+        <button class="search-option-btn" id="phoneSearchBtn">Search by Phone</button>
+    </div>
+
+    <div class="search-filter">
+        <div class="search-box name-search">
+            <i class="fas fa-user"></i>
+            <input type="text" id="searchInput" placeholder="Search by patient name...">
+        </div>
+        <div class="search-box phone-search" style="display:none;">
+            <i class="fas fa-phone"></i>
+            <input type="text" id="searchPhoneInput" placeholder="Search by phone number...">
+        </div>
+        <select class="filter-select" id="filterStatus">
+            <option value="">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="cancelled">Cancelled</option>
+        </select>
+    </div>
+
+    <table class="appointments-table">
+        <thead>
+            <tr>
+                <th>Patient Name</th>
+                <th>Phone</th>
+                <th>Service</th>
+                <th>Doctor</th>
+                <th>Date & Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="appointmentsBody"></tbody>
+    </table>
+    <div id="noAppointments" class="no-appointments" style="display:none;">
+        <i class="fas fa-calendar-times" style="font-size:48px;margin-bottom:15px;color:#ddd;"></i>
+        <h3>No appointments found</h3>
+        <p>There are no appointments matching your criteria</p>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal" id="editModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Edit Appointment</h2>
+            <button class="close-btn" id="closeEditModal">&times;</button>
+        </div>
+        <form id="editForm">
+            <input type="hidden" id="editId">
+            <div class="form-group"><label>Patient Name</label><input type="text" id="editName" required></div>
+            <div class="form-group"><label>Phone</label><input type="text" id="editPhone" required></div>
+            <div class="form-group"><label>Service</label><select id="editService"><option>General Consultation</option><option>Regular Checkup</option></select></div>
+            <div class="form-group"><label>Doctor</label><select id="editDoctor"><option>Dr. Prasanta K Chanda</option><option>Dr. Sudhakar Chandran Bose</option></select></div>
+            <div class="form-group"><label>Date</label><input type="date" id="editDate"></div>
+            <div class="form-group"><label>Time</label><input type="time" id="editTime"></div>
+            <div class="form-group"><label>Status</label><select id="editStatus"><option>pending</option><option>confirmed</option><option>cancelled</option></select></div>
+            <div class="modal-footer"><button type="button" class="btn btn-cancel" id="cancelEdit">Cancel</button><button type="submit" class="btn btn-save">Save Changes</button></div>
+        </form>
+    </div>
+</div>
+<script src="/JS/ElectronicHealthRecords.js"></script>
+</body>
+</html>

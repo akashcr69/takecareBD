@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment | WellnessHealthcare BD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="icon" href="pics/mainlogo.jpg" type="image/icon type">
+    <link rel="stylesheet" href="/CSS/booking.css">
+   
+</head>
+
+<body>
+    <div class="booking-container">
+        <div class="booking-header">
+            <h1>Book Your Appointment</h1>
+            <p>Complete the following steps to schedule your visit</p>
+        </div>
+
+        <div class="progress-steps">
+            <div class="step active" id="step1-indicator">
+                <div class="step-number">1</div>
+                <div class="step-label">Personal Info</div>
+            </div>
+            <div class="step" id="step2-indicator">
+                <div class="step-number">2</div>
+                <div class="step-label">Appointment</div>
+            </div>
+            <div class="step" id="step3-indicator">
+                <div class="step-number">3</div>
+                <div class="step-label">Confirmation</div>
+            </div>
+        </div>
+
+        <form id="appointmentForm" action="appointment.php" method="post" class="booking-form">
+            <!-- Step 1: Personal Information -->
+            <div class="form-section active" id="step1">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="name" name="name" required placeholder="akash chandra ray">
+                        <i class="fas fa-user input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" name="email" required placeholder="akash@example.com">
+                        <i class="fas fa-envelope input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <div class="input-wrapper">
+                        <input type="tel" id="phone" name="phone" required placeholder="+880 1XXX-XXXXXX">
+                        <i class="fas fa-phone input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button type="button" class="btn-nav btn-next" onclick="nextStep(1)">Continue <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 2: Appointment Details -->
+            <div class="form-section" id="step2">
+                <div class="form-group">
+                    <label for="service">Service Type</label>
+                    <select id="service" name="service" required>
+                        <option value="">Select a service</option>
+                        <option value="consultation">General Consultation</option>
+                        <option value="checkup">Regular Checkup</option>
+                        <option value="followup">Follow-up Visit</option>
+                        <option value="emergency">Emergency Visit</option>
+                        <option value="vaccination">Vaccination</option>
+                        <option value="labtest">Lab Test</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctor">Select Doctor</label>
+                    <div class="doctor-selection">
+                        <div class="doctor-card" onclick="selectDoctor(this, 'Dr. Prasanta K Chanda')">
+                            <img src="https://cloud.heliumdoc.com/profilepic/prasanta-k-chanda/140/140/95" alt="Dr. Prasanta K Chanda">
+                            <h4>Dr. Prasanta K Chanda</h4>
+                            <p>Cardiologist (Heart) / Cardiovascular Surgery</p>
+                            <input type="radio" name="doctor" value="Dr. Prasanta K Chanda" style="display: none;">
+                        </div>
+                        <div class="doctor-card" onclick="selectDoctor(this, 'Dr. Sudhakar Chandran Bose')">
+                            <img src="https://cloud.heliumdoc.com/profilepic/sudhakar-chandran-bose/140/140/95" alt="Dr. Sudhakar Chandran Bose">
+                            <h4>Dr. Sudhakar Chandran Bose</h4>
+                            <p>General Surgeon</p>
+                            <input type="radio" name="doctor" value="Dr. Sudhakar Chandran Bose" style="display: none;">
+                        </div>
+                        <div class="doctor-card" onclick="selectDoctor(this, 'Dr. Nargis Fatema')">
+                            <img src="https://cloud.heliumdoc.com/profilepic/nargis-fatema/140/140/95" alt="Dr. Nargis Fatema">
+                            <h4>Dr. Nargis Fatema</h4>
+                            <p>Obstetrician and Gynecologist (Women)</p>
+                            <input type="radio" name="doctor" value="Dr. Nargis Fatema" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Appointment Date</label>
+                    <div class="input-wrapper">
+                        <input type="date" id="date" name="date" required>
+                        <i class="fas fa-calendar-day input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Available Time Slots</label>
+                    <div class="time-slots" id="timeSlots">
+                        <div class="time-slot" onclick="selectTimeSlot(this, '09:00')">09:00 AM</div>
+                        <div class="time-slot" onclick="selectTimeSlot(this, '10:00')">10:00 AM</div>
+                        <div class="time-slot" onclick="selectTimeSlot(this, '11:00')">11:00 AM</div>
+                        <div class="time-slot unavailable">12:00 PM</div>
+                        <div class="time-slot" onclick="selectTimeSlot(this, '14:00')">02:00 PM</div>
+                        <div class="time-slot" onclick="selectTimeSlot(this, '15:00')">03:00 PM</div>
+                        <div class="time-slot" onclick="selectTimeSlot(this, '16:00')">04:00 PM</div>
+                    </div>
+                    <input type="hidden" id="time" name="time">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="notes">Additional Notes (Optional)</label>
+                    <textarea id="notes" name="notes"
+                        placeholder="Any special requirements or notes for the doctor..."></textarea>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button type="button" class="btn-nav btn-prev" onclick="prevStep(2)"><i
+                            class="fas fa-arrow-left"></i> Back</button>
+                    <button type="button" class="btn-nav btn-next" onclick="nextStep(2)">Continue <i
+                            class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 3: Review & Confirm -->
+            <div class="form-section" id="step3">
+                <h3 style="margin-bottom: 20px; text-align: center;">Review Your Appointment</h3>
+
+                <div class="appointment-details" id="reviewDetails">
+                    <!-- Filled by JavaScript -->
+                </div>
+
+                <div class="form-group full-width" style="margin-top: 20px;">
+                    <div class="input-wrapper">
+                        <input type="checkbox" id="terms" name="terms" required
+                            style="width: auto; display: inline-block; margin-right: 10px;">
+                        <label for="terms" style="display: inline; font-size: 0.9rem;">I agree to the <a href="#"
+                                style="color: var(--primary);">terms and conditions</a> and privacy policy</label>
+                    </div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button type="button" class="btn-nav btn-prev" onclick="prevStep(3)"><i
+                            class="fas fa-arrow-left"></i> Back</button>
+                    <button type="submit" class="btn-submit"><i class="fas fa-calendar-check"></i> Confirm
+                        Appointment</button>
+                </div>
+            </div>
+        </form>
+
+        <div id="confirmation" class="confirmation">
+            <div class="confirmation-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Appointment Confirmed!</h2>
+            <p>Your appointment has been successfully scheduled. A confirmation has been sent to your email.</p>
+            <div class="appointment-details" id="appointmentDetails">
+                <!-- Filled by JavaScript -->
+            </div>
+            <a href="index.html" class="btn-submit" style="margin-top: 30px; text-decoration: none;">
+                <i class="fas fa-home"></i> Return to Home
+            </a>
+        </div>
+    </div>
+<script src="/JS/booking.js"></script>
+
+</body>
+
+</html>
