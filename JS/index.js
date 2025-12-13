@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 tab.classList.remove('active');
             });
 
-            // Add active class to clicked button and corresponding tab
+           
             this.classList.add('active');
             document.getElementById(tabId).classList.add('active');
         });
@@ -75,8 +75,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const subject = document.getElementById('subject').value;
             const message = document.getElementById('message').value;
 
-            // Here you would typically send the data to a server
-            // For this example, we'll just show an alert
+           
             alert(`Thank you, ${name}! Your message has been sent. We'll contact you at ${email} soon.`);
 
             // Reset form
@@ -84,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Smooth scroll for anchor links
+   
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
             e.preventDefault();

@@ -4,7 +4,7 @@
         const appointmentDetails = document.getElementById('appointmentDetails');
         const reviewDetails = document.getElementById('reviewDetails');
 
-        // minimum date to tomorrow
+       
         const today = new Date();
         const tomorrow = new Date(today);
         tomorrow.setDate(tomorrow.getDate() + 1);
@@ -22,7 +22,7 @@
             notes: ''
         };
 
-        // Next and previous step navigation
+        
         window.nextStep = function (currentStep) {
             if (currentStep === 1) {
                 const name = document.getElementById('name').value;
@@ -141,7 +141,7 @@
             });
         });
 
-        // Simple form validation
+       
         const inputs = form.querySelectorAll('input, select, textarea');
         inputs.forEach(input => {
             input.addEventListener('blur', function () {

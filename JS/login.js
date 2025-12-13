@@ -9,14 +9,14 @@
                     tabs.forEach(t => t.classList.remove('active'));
                     forms.forEach(f => f.classList.remove('active'));
                     
-                    // Add active class to clicked tab and corresponding form
+                    
                     this.classList.add('active');
                     const tabId = this.getAttribute('data-tab');
                     document.getElementById(`${tabId}-form`).classList.add('active');
                 });
             });
             
-            // Switch between login and register links
+            
             document.getElementById('switch-to-register').addEventListener('click', function(e) {
                 e.preventDefault();
                 document.querySelector('.auth-tab[data-tab="register"]').click();
@@ -33,10 +33,10 @@
                 password: 'admin'
             };
             
-            // Store registered users (in a real app, this would be server-side)
+            
             let registeredUsers = [];
             
-            // Check if there are any saved users in localStorage
+            
             if (localStorage.getItem('registeredUsers')) {
                 registeredUsers = JSON.parse(localStorage.getItem('registeredUsers'));
             }
@@ -49,12 +49,12 @@
                 const password = document.getElementById('login-password').value;
                 const errorElement = document.getElementById('login-error');
                 
-                // Clear previous errors
+                
                 errorElement.style.display = 'none';
                 
                 // Check for admin login (hidden feature)
                 if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
-                    // Successful admin login
+                    
                     if (document.getElementById('remember-me').checked) {
                         localStorage.setItem('rememberedUser', JSON.stringify({ username }));
                     }
@@ -87,7 +87,7 @@
                 const confirmPassword = document.getElementById('register-confirm').value;
                 const errorElement = document.getElementById('register-error');
                 
-                // Clear previous errors
+             
                 errorElement.style.display = 'none';
                 
                 //  passwords match
@@ -111,7 +111,7 @@
                     return;
                 }
                 
-                // Add new user
+             
                 registeredUsers.push({
                     username,
                     email,
@@ -143,7 +143,7 @@
                 }
             });
             
-            // Social login 
+            
             window.socialLogin = function(provider) {
                 alert(`Sign in with ${provider} would be implemented here.\nIn a real app, this would redirect to ${provider} OAuth.`);
               

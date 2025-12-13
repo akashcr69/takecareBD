@@ -67,7 +67,7 @@
 
 
                 
-                // Validate terms checkbox
+                
                 if (!document.getElementById('terms').checked) {
                     alert('Please agree to the terms and conditions');
                     return;
@@ -164,7 +164,7 @@
                         break;
                 }
 
-                // Display policy details
+                
                 policyDetails.innerHTML = `
                     <p><strong>Applicant:</strong> ${formData.personalInfo.fullName}</p>
                     <p><strong>Date of Birth:</strong> ${formattedDob}</p>
@@ -175,14 +175,14 @@
                     <p><strong>Emergency Contact:</strong> ${formData.emergencyContact.name} (${formData.emergencyContact.relationship})</p>
                 `;
 
-                // Scroll to confirmation
+               
                 window.scrollTo({
                     top: confirmation.offsetTop - 20,
                     behavior: 'smooth'
                 });
             });
 
-            // Simple form validation
+            
             const inputs = form.querySelectorAll('input, select, textarea');
             inputs.forEach(input => {
                 input.addEventListener('blur', function () {
